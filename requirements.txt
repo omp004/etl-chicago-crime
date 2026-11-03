@@ -1,0 +1,9 @@
+pandas
+requests
+SQLAlchemy
+psycopg2-binary
+python-dotenv
+scikit-learn
+openpyxl
+matplotlib
+jupyter
