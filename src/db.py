@@ -25,8 +25,13 @@ def get_engine() -> Engine:
 def run_sql_file(name: str) -> None:
     """Run every statement in sql/<name> inside one transaction."""
     sql = (SQL_DIR / name).read_text(encoding="utf-8")
-    with get_engine().begin() as conn:
-        conn.exec_driver_sql(sql)
+    raw = get_engine().raw_connection()
+    try:
+        with raw.cursor() as cur:
+            cur.execute(sql)   # no parameters, so '%' in LIKE patterns is left alone
+        raw.commit()
+    finally:
+        raw.close()
     print(f"Ran sql/{name}")
 
 def read_table(table: str, schema: str) -> pd.DataFrame:
