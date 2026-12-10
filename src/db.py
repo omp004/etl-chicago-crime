@@ -1,5 +1,6 @@
 """Database helpers shared by every pipeline step."""
 import os
+import pandas as pd
 from functools import lru_cache
 from pathlib import Path
 
@@ -27,3 +28,13 @@ def run_sql_file(name: str) -> None:
     with get_engine().begin() as conn:
         conn.exec_driver_sql(sql)
     print(f"Ran sql/{name}")
+
+def read_table(table: str, schema: str) -> pd.DataFrame:
+    """Read a whole table into pandas, with plain-string column names.
+
+    pandas returns SQLAlchemy 'quoted_name' column labels here, which
+    scikit-learn rejects later, so convert them to normal strings.
+    """
+    df = pd.read_sql_table(table, get_engine(), schema=schema)
+    df.columns = [str(c) for c in df.columns]
+    return df
