@@ -44,7 +44,7 @@ The database is split into three layers, a common pattern on data teams:
 - [x] Exploratory data analysis
 - [x] Feature engineering in SQL (time of day, season, weekend-night flag, location groups)
 - [x] Cleaning, null handling, and validation in pandas
-- [ ] Export cleaned data to CSV and Excel
+- [x] Export cleaned data to CSV and Excel
 - [ ] Train and evaluate an arrest prediction model
 - [ ] Build an interactive dashboard
 - [ ] Write up results
