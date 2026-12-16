@@ -16,7 +16,7 @@ WITH base AS (
     FROM staging.crimes
     -- EDA: only 10 rows lack ward/community area, so drop them
     WHERE ward IS NOT NULL
-      AND community_area IS NOT NULL
+      AND community_area BETWEEN 1 AND 77 -- also excludes NULL and placeholder values like 0
 )
 SELECT
     id,

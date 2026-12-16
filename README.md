@@ -38,12 +38,12 @@ The database is split into three layers, a common pattern on data teams:
 ## Roadmap
 
 - [x] Project setup (Python environment, PostgreSQL)
-- [ ] Extract one year of records from the API
-- [ ] Load raw data into PostgreSQL
-- [ ] Staging layer: type casting and deduplication in SQL
-- [ ] Exploratory data analysis
-- [ ] Feature engineering in SQL (time of day, season, weekend-night flag, location groups)
-- [ ] Cleaning, null handling, and validation in pandas
+- [x] Extract one year of records from the API
+- [x] Load raw data into PostgreSQL
+- [x] Staging layer: type casting and deduplication in SQL
+- [x] Exploratory data analysis
+- [x] Feature engineering in SQL (time of day, season, weekend-night flag, location groups)
+- [x] Cleaning, null handling, and validation in pandas
 - [ ] Export cleaned data to CSV and Excel
 - [ ] Train and evaluate an arrest prediction model
 - [ ] Build an interactive dashboard
@@ -68,6 +68,19 @@ DATABASE_URL=postgresql+psycopg2://postgres:YOUR_PASSWORD@localhost:5432/chicago
 ```
 
 Pipeline run instructions will be added as each stage is completed.
+## Data cleaning decisions
+
+| Decision | What I did | Why |
+|---|---|---|
+| Duplicate records | Kept the most recently updated row per `id` | The API can return a record more than once; none were found in the 2025 data |
+| Missing ward / community area | Dropped 9 rows | Too few to matter, and simpler than guessing a location |
+| Invalid community area | Dropped 323 rows with `community_area = 0` (0.14%) | 0 isn't one of Chicago's 77 areas; it's a placeholder for unassigned |
+| Missing location description | Filled 1,253 rows (0.5%) with `UNKNOWN` | Keeps the rows; missing location is itself informative (0.2% arrest rate, mostly offenses like online fraud) |
+| Missing coordinates | Kept 2,808 rows (1.2%) with NULL lat/long | Coordinates are only used for maps, so there's no reason to drop the incidents |
+| Out-of-bounds coordinates | Validation step blanks any outside Chicago | Prevents stray points on the dashboard map |
+| Rare crime types | Types with fewer than 100 incidents grouped as `OTHER` | Too rare to learn from; high-arrest small types (liquor, prostitution, concealed carry) stay separate |
+| 130 location values | Grouped into 8 categories (residence, street/outdoor, commercial, etc.) | Many values describe the same kind of place under different names |
+| Default timestamps | Added a `default_time` flag for records at exactly 00:00 or 12:00 | ~14,600 records use these as placeholders when the real time is unknown, creating false spikes at midnight and noon |
 
 ## A note on the data
 
