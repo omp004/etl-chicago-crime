@@ -45,9 +45,9 @@ The database is split into three layers, a common pattern on data teams:
 - [x] Feature engineering in SQL (time of day, season, weekend-night flag, location groups)
 - [x] Cleaning, null handling, and validation in pandas
 - [x] Export cleaned data to CSV and Excel
-- [ ] Train and evaluate an arrest prediction model
+- [x] Train and evaluate an arrest prediction model
 - [ ] Build an interactive dashboard
-- [ ] Write up results
+- [x] Write up results
 
 ## Running locally
 
@@ -88,4 +88,23 @@ The model predicts *recorded arrests*, which reflect policing practices and repo
 
 ## Results
 
-Coming once the model is trained.
+Logistic regression trained on January–September 2025 (180,833 incidents) and tested on October–December 2025 (57,142 incidents), so the model is evaluated on future data.
+
+| Metric | Value |
+|---|---|
+| Test-set arrest rate | 15.3% |
+| Baseline accuracy (always predict "no arrest") | 84.7% |
+| Model accuracy | 76.9% |
+| **Model ROC AUC** | **0.823** |
+| ROC AUC using only the `police_initiated` flag | 0.650 |
+| Arrests caught (recall) | 66.8% |
+| Precision when predicting arrest | 36.0% (2.4× the base rate) |
+
+**Key findings**
+
+- **Arrests split into two regimes.** Police-initiated offenses (narcotics, weapons, liquor law) are arrested 78–98% of the time; victim-reported crimes (theft, burglary, vehicle theft) only 3–10%. This flag is the single strongest predictor.
+- **Engineered features add real signal.** The full model reaches 0.823 ROC AUC versus 0.650 for the police-initiated flag alone.
+- **Default timestamps predict lower arrest rates.** About 14,600 records use 00:00 or 12:00 as a placeholder when the true time is unknown. The model learned these incidents are less likely to end in arrest, consistent with late reporting.
+- **Accuracy is the wrong metric here.** Always predicting "no arrest" scores 84.7% but catches nothing; the model trades some accuracy to catch two-thirds of arrests.
+
+Full metrics: [`reports/metrics.json`](reports/metrics.json)
