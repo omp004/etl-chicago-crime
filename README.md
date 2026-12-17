@@ -33,7 +33,7 @@ The database is split into three layers, a common pattern on data teams:
 - **Language:** Python (pandas, requests, SQLAlchemy)
 - **Database:** PostgreSQL
 - **Machine learning:** scikit-learn (logistic regression)
-- **Visualization:** Tableau or Power BI (planned)
+- **Visualization:** Tableau Public
 
 ## Roadmap
 
@@ -46,7 +46,7 @@ The database is split into three layers, a common pattern on data teams:
 - [x] Cleaning, null handling, and validation in pandas
 - [x] Export cleaned data to CSV and Excel
 - [x] Train and evaluate an arrest prediction model
-- [ ] Build an interactive dashboard
+- [x] Build an interactive dashboard
 - [x] Write up results
 
 ## Running locally
@@ -68,6 +68,15 @@ DATABASE_URL=postgresql+psycopg2://postgres:YOUR_PASSWORD@localhost:5432/chicago
 ```
 
 Pipeline run instructions will be added as each stage is completed.
+
+## Dashboard
+
+**[View the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/om.patel3804/viz/ChicagoCrime2025_17974721092710/Dashboard1)**
+
+![Chicago Crime 2025 dashboard](dashboard/ChicagoCrime.png)
+
+Click any crime type in the bar chart to filter the map and heatmap. The heatmap excludes ~14,600 records with placeholder timestamps (00:00 / 12:00) so they don't create false spikes.
+
 ## Data cleaning decisions
 
 | Decision | What I did | Why |
