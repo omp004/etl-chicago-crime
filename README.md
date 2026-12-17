@@ -4,7 +4,7 @@ An end-to-end data pipeline that extracts 238,000 Chicago Police Department crim
 
 **[View the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/om.patel3804/viz/ChicagoCrime2025_17974721092710/Dashboard1)**
 
-![Chicago Crime 2025 dashboard](dashboard/dashboard.png)
+![Chicago Crime 2025 dashboard](dashboard/ChicagoCrime.png)
 
 Click any crime type in the bar chart to filter the map and heatmap. The heatmap excludes ~14,600 records with placeholder timestamps (00:00 / 12:00) so they don't create false spikes.
 
